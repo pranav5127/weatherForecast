@@ -28,7 +28,7 @@ export default function TabLayout() {
             <Stack.Screen
                 name="settings"
                 options={{
-                    title: 'settings',
+                    title: 'Settings',
                     headerShown: false
                 }}
             />

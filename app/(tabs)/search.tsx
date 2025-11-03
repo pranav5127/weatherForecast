@@ -43,7 +43,7 @@ function Search(): JSX.Element {
         setSearchTerm("")
         setCities(null)
 
-        router.replace("../index")
+        router.push("/")
     }
 
     return (
