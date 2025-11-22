@@ -2,16 +2,16 @@ import {JSX, useEffect, useState} from "react"
 import {View, StyleSheet, FlatList, TouchableOpacity} from "react-native"
 import {Searchbar, Text, ActivityIndicator, Card} from "react-native-paper"
 import {useTheme} from "@react-navigation/native"
-import useDebounce from "@/hooks/useDebounce"
 import {LocationSearchResponse, LocationSearchResult} from "@/services/models/cities"
 import {getCities} from "@/services/getCities"
 import {useAppContext} from "@/hooks/useAppContext"
 import {useRouter} from "expo-router"
+import useDebounceString from "@/hooks/useDebounce"
 
 function Search(): JSX.Element {
     const {colors, dark} = useTheme()
     const [searchTerm, setSearchTerm] = useState<string>("")
-    const debouncedSearchTerm = useDebounce(searchTerm, 500)
+    const debouncedSearchTerm = useDebounceString(searchTerm, 500)
     const [cities, setCities] = useState<LocationSearchResponse | null>(null)
     const [loading, setLoading] = useState<boolean>(false)
     const {selectedLocation, setSelectedLocation} = useAppContext()
